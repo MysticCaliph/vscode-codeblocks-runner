@@ -9,8 +9,8 @@ Press **`F9`** (or **`Ctrl+Shift+B`**) on any `.c` or `.cpp` file to:
 4. Display the exact return code and execution time, then wait until you press any key:
 
 ```text
-Enter your name: Alex
-Hello, Alex! Welcome to VS Code with the Code::Blocks runner.
+Enter your name: Hasan
+Hello, Hasan! Welcome to VS Code with the Code::Blocks runner.
 
 Process returned 0 (0x0)   execution time : 2.184 s
 Press any key to continue.
