@@ -1,6 +1,10 @@
 # VS Code Code::Blocks Runner (C / C++)
 
-Get the classic **Code::Blocks `F9` Build & Run experience** right inside **VS Code** on Windows — available as a **VS Code Extension (`.vsix`)** or as a **per-workspace setup (`Setup.cmd` / PowerShell)**.
+[![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/mysticcaliph.codeblocks-runner?label=VS%20Code%20Marketplace&logo=visual-studio-code)](https://marketplace.visualstudio.com/items?itemName=mysticcaliph.codeblocks-runner)
+[![GitHub Release](https://img.shields.io/github/v/release/MysticCaliph/vscode-codeblocks-runner)](https://github.com/MysticCaliph/vscode-codeblocks-runner/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
+Get the classic **Code::Blocks `F9` Build & Run experience** right inside **VS Code** on Windows — available on the **[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=mysticcaliph.codeblocks-runner)** or as a **per-workspace setup (`Setup.cmd` / PowerShell)**.
 
 Press **`F9`** on any `.c` or `.cpp` file to:
 1. Auto-save your file.
