@@ -1,6 +1,6 @@
 # VS Code Code::Blocks Runner (C / C++)
 
-Get the classic **Code::Blocks `F9` Build & Run experience** right inside **VS Code** on Windows — with zero third-party runner extensions.
+Get the classic **Code::Blocks `F9` Build & Run experience** right inside **VS Code** on Windows — with zero third-party runner extensions and no unsigned `.exe` downloads.
 
 Press **`F9`** (or **`Ctrl+Shift+B`**) on any `.c` or `.cpp` file to:
 1. Auto-save your file.
@@ -20,8 +20,9 @@ Press any key to continue.
 
 ## Features
 
+- **Double-Click Guided Setup (`Setup.cmd`)** — No terminal commands required. Pick your coding folder, auto-install MinGW-w64 if missing, bind `F9`, optionally enable Learner Mode, and launch VS Code automatically.
 - **Native Win32 Console Runner (`cb_console_runner.c`)** — Written in ~130 lines of C using `CreateProcess`, `QueryPerformanceCounter`, and `ReadConsoleInput` on `CONIN$`. Instant startup, accurate timing, handles `Ctrl+C` on infinite loops without closing the window, and never closes prematurely.
-- **No precompiled binaries in the repo** — `cb_console_runner.exe` is compiled locally from source by `install.ps1` (or automatically on your first `F9`).
+- **100% Source-Built & Transparent** — No precompiled `.exe` binaries shipped in the repo or release; `cb_console_runner.exe` is compiled locally from source (zero SmartScreen / antivirus false positives).
 - **Auto-detects C & C++** — Uses `gcc -Wall -Wextra -g -std=c17 ... -lm` for `.c` files and `g++ -Wall -Wextra -g -std=c++20 ...` for `.cpp` / `.cc` / `.cxx` files.
 - **Press `F9` to Build & Run** — Matches Code::Blocks muscle memory (scoped only to C/C++ files so `F9` keeps working normally everywhere else).
 - **Press `F5` to Debug** — Preconfigured for `gdb.exe` with an external console.
@@ -32,16 +33,26 @@ Press any key to continue.
 ## Prerequisites
 
 1. **Windows 10 / 11** with **VS Code** and the **Microsoft C/C++ extension** (`ms-vscode.cpptools`).
-2. **MinGW-w64 (`gcc` / `g++` / `gdb`)** on your `PATH`.
-   - Don't have MinGW-w64 yet? Install WinLibs in one command from PowerShell:
-     ```powershell
-     winget install --id BrechtSanders.WinLibs.POSIX.UCRT --exact
-     ```
-   - Restart VS Code after installing MinGW-w64.
+2. **MinGW-w64 (`gcc` / `g++` / `gdb`)** — If you don't have it yet, **`Setup.cmd` can install it automatically via `winget`**, or you can run:
+   ```powershell
+   winget install --id BrechtSanders.WinLibs.POSIX.UCRT --exact
+   ```
 
 ---
 
-## Quick Setup (1 Command)
+## Installation
+
+### Option 1: Double-Click Guided Setup (Easiest — Recommended)
+
+1. Download **`vscode-codeblocks-runner-v1.0.0.zip`** from the **[Latest Release](https://github.com/MysticCaliph/vscode-codeblocks-runner/releases/latest)**.
+2. Extract the zip file.
+3. Double-click **`Setup.cmd`** and follow the 4 quick prompts:
+   - Pick your C/C++ coding folder (opens Windows folder picker)
+   - Install MinGW-w64 automatically if not already installed
+   - Bind **`F9`** to Build & Run in VS Code
+   - *(Optional)* Enable **Learner Mode** (disables inline AI spoilers in that folder)
+
+### Option 2: 1-Line PowerShell Install (Fastest)
 
 Open PowerShell **inside your C/C++ coding folder** and run:
 
@@ -49,12 +60,7 @@ Open PowerShell **inside your C/C++ coding folder** and run:
 irm https://raw.githubusercontent.com/MysticCaliph/vscode-codeblocks-runner/main/install.ps1 | iex
 ```
 
-That automatically:
-- Creates `.vscode/` with the runner scripts, tasks, GDB launch config, and IntelliSense settings.
-- Compiles `.vscode/cb_console_runner.exe` from source.
-- Binds **`F9`** to **Build & Run** in VS Code (for C/C++ files).
-
-### Optional Flags (after cloning or using scriptblock)
+#### Optional PowerShell flags
 
 ```powershell
 # Also install MinGW-w64 via winget if missing:
@@ -67,13 +73,9 @@ That automatically:
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/MysticCaliph/vscode-codeblocks-runner/main/install.ps1))) -SkipF9
 ```
 
----
+### Option 3: Manual Setup
 
-## Manual Setup
-
-If you prefer setting it up manually:
-
-1. Download or clone this repository and copy the `.vscode/` folder into your C/C++ workspace folder.
+1. Clone this repository and copy the `.vscode/` folder into your C/C++ workspace folder.
 2. *(Optional, for `F9`)* Open VS Code's Keyboard Shortcuts JSON (`Ctrl+Shift+P` → **Preferences: Open Keyboard Shortcuts (JSON)**) and add the entry from [`keybindings.json`](./keybindings.json):
    ```json
    {
