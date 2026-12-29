@@ -1,0 +1,185 @@
+{
+  "name": "codeblocks-runner",
+  "displayName": "Code::Blocks Runner (C/C++)",
+  "description": "Classic Code::Blocks F9 Build & Run experience for C and C++ in VS Code on Windows with a native external console.",
+  "version": "1.0.0",
+  "publisher": "mysticcaliph",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MysticCaliph/vscode-codeblocks-runner.git"
+  },
+  "homepage": "https://github.com/MysticCaliph/vscode-codeblocks-runner#readme",
+  "bugs": {
+    "url": "https://github.com/MysticCaliph/vscode-codeblocks-runner/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "c",
+    "cpp",
+    "c++",
+    "codeblocks",
+    "code::blocks",
+    "mingw",
+    "gcc",
+    "g++",
+    "f9",
+    "runner",
+    "external console"
+  ],
+  "activationEvents": [
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onCommand:codeblocksRunner.buildAndRun",
+    "onCommand:codeblocksRunner.buildOnly",
+    "onCommand:codeblocksRunner.runOnly",
+    "onCommand:codeblocksRunner.installMinGW"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeblocksRunner.buildAndRun",
+        "title": "Build & Run (F9)",
+        "category": "Code::Blocks",
+        "icon": "$(play)"
+      },
+      {
+        "command": "codeblocksRunner.buildOnly",
+        "title": "Build Only (Ctrl+F9)",
+        "category": "Code::Blocks",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "codeblocksRunner.runOnly",
+        "title": "Run Only (Ctrl+F10)",
+        "category": "Code::Blocks",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "codeblocksRunner.installMinGW",
+        "title": "Install MinGW-w64 via winget",
+        "category": "Code::Blocks"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codeblocksRunner.buildAndRun",
+        "key": "f9",
+        "when": "editorLangId == c || editorLangId == cpp"
+      },
+      {
+        "command": "codeblocksRunner.buildOnly",
+        "key": "ctrl+f9",
+        "when": "editorLangId == c || editorLangId == cpp"
+      },
+      {
+        "command": "codeblocksRunner.runOnly",
+        "key": "ctrl+f10",
+        "when": "editorLangId == c || editorLangId == cpp"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "codeblocksRunner.buildAndRun",
+          "when": "editorLangId == c || editorLangId == cpp",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "codeblocksRunner.buildAndRun",
+          "when": "editorLangId == c || editorLangId == cpp",
+          "group": "1_modification"
+        },
+        {
+          "command": "codeblocksRunner.buildOnly",
+          "when": "editorLangId == c || editorLangId == cpp",
+          "group": "1_modification"
+        },
+        {
+          "command": "codeblocksRunner.runOnly",
+          "when": "editorLangId == c || editorLangId == cpp",
+          "group": "1_modification"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code::Blocks Runner",
+      "properties": {
+        "codeblocksRunner.cCompiler": {
+          "type": "string",
+          "default": "gcc",
+          "description": "C compiler executable name or full path (default: gcc)."
+        },
+        "codeblocksRunner.cppCompiler": {
+          "type": "string",
+          "default": "g++",
+          "description": "C++ compiler executable name or full path (default: g++)."
+        },
+        "codeblocksRunner.cFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "-Wall",
+            "-Wextra",
+            "-g",
+            "-std=c17"
+          ],
+          "description": "Compiler flags passed to the C compiler before the source file."
+        },
+        "codeblocksRunner.cLinkFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "-lm"
+          ],
+          "description": "Linker flags appended after the output path when compiling C files."
+        },
+        "codeblocksRunner.cppFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "-Wall",
+            "-Wextra",
+            "-g",
+            "-std=c++20"
+          ],
+          "description": "Compiler flags passed to the C++ compiler before the source file."
+        },
+        "codeblocksRunner.cppLinkFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Linker flags appended after the output path when compiling C++ files."
+        },
+        "codeblocksRunner.saveBeforeBuild": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically save the active C/C++ file before compiling."
+        },
+        "codeblocksRunner.clearOutputBeforeBuild": {
+          "type": "boolean",
+          "default": true,
+          "description": "Clear the Code::Blocks Runner output log before each build."
+        }
+      }
+    }
+  }
+}
